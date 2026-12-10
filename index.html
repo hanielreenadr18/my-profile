@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haniel Reena D R | Profile</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg1: #0f172a;
+      --bg2: #1e293b;
+      --card: rgba(255,255,255,0.12);
+      --card-solid: #ffffff;
+      --text-light: #e2e8f0;
+      --text-dark: #0f172a;
+      --accent: #38bdf8;
+      --accent2: #8b5cf6;
+      --chip: #e0f2fe;
+      --shadow: 0 20px 50px rgba(0,0,0,0.18);
+      --radius: 24px;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      color: var(--text-light);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .wrapper {
+      width: min(1100px, 92%);
+      margin: 40px auto;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .hero-card,
+    .info-card,
+    .project-card,
+    .contact-card {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 42px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(56,189,248,0.18);
+      color: #bae6fd;
+      border: 1px solid rgba(186,230,253,0.25);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .highlight {
+      background: linear-gradient(90deg, #38bdf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-card p {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+      max-width: 58ch;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: bold;
+      transition: 0.25s ease;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color: white;
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255,255,255,0.25);
+      color: white;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .profile-panel {
+      background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.08));
+      padding: 30px;
+      text-align: center;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 40px;
+      font-weight: bold;
+      color: white;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+
+    .profile-panel h2 {
+      margin-bottom: 6px;
+    }
+
+    .profile-panel p {
+      color: #dbeafe;
+      margin-bottom: 18px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 14px 8px;
+    }
+
+    .stat h3 {
+      font-size: 1.3rem;
+      color: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .info-card, .contact-card {
+      padding: 28px;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    .about-text {
+      color: #dbe4f0;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skills span {
+      background: var(--chip);
+      color: #0c4a6e;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: bold;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .project-card {
+      padding: 24px;
+    }
+
+    .project-card h3 {
+      margin-bottom: 10px;
+      color: #fff;
+      font-size: 1.1rem;
+    }
+
+    .project-card p {
+      color: #dbe4f0;
+      font-size: 0.96rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .contact-links a {
+      text-decoration: none;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+
+    footer {
+      text-align: center;
+      color: #cbd5e1;
+      padding: 10px 0 24px;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .grid,
+      .projects {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-card,
+      .info-card,
+      .project-card,
+      .contact-card,
+      .profile-panel {
+        padding: 22px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <section class="hero">
+      <div class="hero-card">
+        <span class="tag">Final Year B.Tech Student</span>
+        <h1>Hello, I'm <span class="highlight">Haniel Reena D R</span></h1>
+        <p>
+          An Artificial Intelligence and Data Science student passionate about machine learning,
+          computer vision, web development, and solving real-world problems through technology.
+        </p>
+        <div class="btn-group">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-secondary">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="profile-panel">
+        <div class="avatar">HR</div>
+        <h2>AI & Data Science</h2>
+        <p>Institute of Science & Technology, NMV University, Chennai</p>
+        <div class="stats">
+          <div class="stat">
+            <h3>9.2</h3>
+            <small>CGPA</small>
+          </div>
+          <div class="stat">
+            <h3>4+</h3>
+            <small>Projects</small>
+          </div>
+          <div class="stat">
+            <h3>2027</h3>
+            <small>Graduation</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="info-card">
+        <h2 class="section-title">About Me</h2>
+        <p class="about-text">
+          I enjoy building academic and practical projects in AI, machine learning, deep learning,
+          and software development. I am especially interested in computer vision, research,
+          and creating user-friendly applications.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills">
+          <span>Python</span>
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+          <span>Machine Learning</span>
+          <span>Deep Learning</span>
+          <span>Computer Vision</span>
+          <span>SQL</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title" style="margin-bottom: 20px;">Featured Projects</h2>
+      <div class="projects">
+        <div class="project-card">
+          <h3>Automated X-ray False-Call Reduction</h3>
+          <p>
+            A research-focused project using deep learning to reduce false calls in baggage X-ray screening.
+          </p>
+        </div>
+
+        <div class="project-card">
+          <h3>Drone Intrusion Detection</h3>
+          <p>
+            A YOLO-based real-time system for detecting spy drones and generating alerts in surveillance zones.
+          </p>
+        </div>
+
+        <div class="project-card">
+          <h3>Tamil Handwritten OCR</h3>
+          <p>
+            An OCR project designed to recognize Tamil handwritten text accurately using AI techniques.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-card">
+      <h2 class="section-title">Contact</h2>
+      <p>You can connect with me through the following platforms:</p>
+      <div class="contact-links">
+        <a href="https://github.com/hanielreenadr18" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/haniel-reena/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    © 2026 Haniel Reena D R | Personal Profile Website
+  </footer>
+</body>
+</html>
